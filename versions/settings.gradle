@@ -1,0 +1,12 @@
+pluginManagement {
+    repositories {
+        maven { url = 'https://maven.neoforged.net/releases' }
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'versions'
+
+// common = shared code, v3/v5/v8/v10 = the calls that differ per Minecraft version
+include 'common', 'v3', 'v5', 'v8', 'v10'
