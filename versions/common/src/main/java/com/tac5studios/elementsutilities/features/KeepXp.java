@@ -5,8 +5,8 @@ import com.tac5studios.elementsutilities.ElementsUtilities;
 import com.tac5studios.elementsutilities.config.Feature;
 import com.tac5studios.elementsutilities.config.Features;
 import com.tac5studios.elementsutilities.config.Settings;
+import com.tac5studios.elementsutilities.compat.V;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameRules;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -28,7 +28,7 @@ public final class KeepXp {
     private static boolean off(Player player) {
         return !Features.on(Feature.KEEP_XP)
                 || Settings.KEEP_XP_PERCENT.get() <= 0
-                || player.level() instanceof ServerLevel level && level.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY);
+                || player.level() instanceof ServerLevel level && V.C.keepInventory(level);
     }
 
     @SubscribeEvent

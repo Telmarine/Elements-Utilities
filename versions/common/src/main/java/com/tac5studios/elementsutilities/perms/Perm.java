@@ -1,6 +1,7 @@
 package com.tac5studios.elementsutilities.perms;
 
 import com.tac5studios.elementsutilities.ElementsUtilities;
+import com.tac5studios.elementsutilities.compat.V;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -51,7 +52,7 @@ public final class Perm {
 
     private static String node(String path, Who who) {
         PermissionNode<Boolean> n = new PermissionNode<>("utilities", path, PermissionTypes.BOOLEAN,
-                (player, uuid, ctx) -> player != null && player.hasPermissions(who.opLevel));
+                (player, uuid, ctx) -> player != null && V.C.hasOpLevel(player, who.opLevel));
         n.setInformation(Component.literal("utilities." + path), Component.literal("Default: " + switch (who) {
             case PLAYER -> "everyone";
             case STAFF -> "OP level 2+";
@@ -73,7 +74,7 @@ public final class Perm {
         if (player == null) {
             Entry e = NODES.get(node);
             Who who = e == null ? Who.ADMIN : e.who();
-            return source.hasPermission(Math.max(who.opLevel, 2));
+            return V.C.hasOpLevel(source, Math.max(who.opLevel, 2));
         }
         return has(player, node);
     }
@@ -85,7 +86,7 @@ public final class Perm {
             return PermissionAPI.getPermission(player, e.node());
         } catch (RuntimeException ex) {
             ElementsUtilities.LOGGER.warn("[Utilities] Permission check failed for {}: {}", node, ex.toString());
-            return player.hasPermissions(e.who().opLevel);
+            return V.C.hasOpLevel(player, e.who().opLevel);
         }
     }
 }

@@ -13,6 +13,8 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -77,4 +79,9 @@ public interface Compat {
     String spawnerMobId(SpawnerBlockEntity be);
     String itemSpawnerMobId(ItemStack stack);
     void setItemSpawnerData(ItemStack stack, CompoundTag blockEntity);
+
+    // ---------- op levels and game rules (1.21.11 replaced op levels with permission sets and moved GameRules) ----------
+    boolean hasOpLevel(ServerPlayer player, int level);
+    boolean hasOpLevel(CommandSourceStack source, int level);
+    boolean keepInventory(ServerLevel level);
 }

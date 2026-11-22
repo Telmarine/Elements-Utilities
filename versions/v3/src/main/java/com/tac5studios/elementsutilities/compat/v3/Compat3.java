@@ -1,5 +1,8 @@
 package com.tac5studios.elementsutilities.compat.v3;
 
+import net.minecraft.world.level.GameRules;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.commands.CommandSourceStack;
 import com.tac5studios.elementsutilities.compat.Compat;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -134,5 +137,20 @@ public final class Compat3 implements Compat {
         return level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).get(Enchantments.SILK_TOUCH)
                 .map(h -> tool.getEnchantmentLevel(h) > 0)
                 .orElse(false);
+    }
+
+    @Override
+    public boolean hasOpLevel(ServerPlayer player, int level) {
+        return player.hasPermissions(level);
+    }
+
+    @Override
+    public boolean hasOpLevel(CommandSourceStack source, int level) {
+        return source.hasPermission(level);
+    }
+
+    @Override
+    public boolean keepInventory(ServerLevel level) {
+        return level.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY);
     }
 }

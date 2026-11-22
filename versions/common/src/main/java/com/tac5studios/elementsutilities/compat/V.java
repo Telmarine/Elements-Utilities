@@ -18,7 +18,8 @@ public final class V {
 
     private static Compat load() {
         String impl;
-        if (has("net.minecraft.world.item.component.TypedEntityData")) impl = "v10.Compat10";      // 1.21.9 - 1.21.10
+        if (has("net.minecraft.server.permissions.PermissionSet")) impl = "v11.Compat11";          // 1.21.11
+        else if (has("net.minecraft.world.item.component.TypedEntityData")) impl = "v10.Compat10"; // 1.21.9 - 1.21.10
         else if (has("net.minecraft.world.level.storage.ValueOutput")) impl = "v8.Compat8";        // 1.21.6 - 1.21.8
         else if (has("net.minecraft.world.entity.animal.sheep.Sheep")) impl = "v5.Compat5";        // 1.21.5
         else impl = "v3.Compat3";                                                                // 1.21.3 - 1.21.4

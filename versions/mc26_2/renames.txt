@@ -1,0 +1,5 @@
+# 26.2 renamed or moved these. Applied after the 1.21.11 and 26.1 renames (regex => replacement).
+\bnet\.minecraft\.world\.entity\.monster\.Slime\b => net.minecraft.world.entity.monster.cubemob.Slime
+\bf\.isColor\(\) => (f.ordinal() <= ChatFormatting.WHITE.ordinal())
+^import net\.minecraft\.world\.level\.block\.entity\.BlockEntityType; => import net.minecraft.world.level.block.entity.BlockEntityType;\nimport net.minecraft.world.level.block.entity.BlockEntityTypes;
+\bBlockEntityType\.MOB_SPAWNER\b => BlockEntityTypes.MOB_SPAWNER
