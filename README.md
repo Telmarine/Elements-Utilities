@@ -1,8 +1,23 @@
 # Elements: Utilities
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=for-the-badge) ![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x-E68A2E?style=for-the-badge) ![Side](https://img.shields.io/badge/Side-Server-5865F2?style=for-the-badge) ![Type](https://img.shields.io/badge/Type-Performance-8A2BE2?style=for-the-badge) [![Source](https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/Telmarine/Elements-Utilities)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1--26.3-62B47A?style=for-the-badge) ![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x--26.3.x-E68A2E?style=for-the-badge) ![Side](https://img.shields.io/badge/Side-Server-5865F2?style=for-the-badge) ![Type](https://img.shields.io/badge/Type-Performance-8A2BE2?style=for-the-badge) [![Source](https://img.shields.io/badge/Source-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/Telmarine/Elements-Utilities)
 
-A server-side mod for NeoForge 1.21.1 that covers the things server management mods usually leave out: spawner and mob stacking, item cleanup, mob caps, a lag report and a set of small tweaks. Every feature has its own on/off switch. It runs on its own; no other mod is needed.
+A server-side NeoForge mod (Minecraft 1.21.1 to 26.3) that covers the things server management mods usually leave out: spawner and mob stacking, item cleanup, mob caps, a lag report and a set of small tweaks. Every feature has its own on/off switch. It runs on its own; no other mod is needed.
+
+## Versions
+
+Every jar has the same features, configs and commands. Grab the one for your Minecraft version.
+
+| Minecraft | Jar |
+| --- | --- |
+| 1.21.1 | `elements_utilities-<version>.jar` |
+| 1.21.3 - 1.21.10 | `elements_utilities-<version>-1.21.3-10.jar` |
+| 1.21.11 | `elements_utilities-<version>-1.21.11.jar` |
+| 26.1.x | `elements_utilities-<version>-26.1.jar` |
+| 26.2.x | `elements_utilities-<version>-26.2.jar` |
+| 26.3.x | `elements_utilities-<version>-26.3.jar` |
+
+1.21.2 isn't supported (NeoForge only had beta builds for it).
 
 ## Spawners
 
@@ -104,4 +119,9 @@ The list is `overlap_guard.mods` in `features.toml` (`"feature=modid"`), so you 
 
 ## Building
 
-`gradlew build`. The jar is `build/libs/elements_utilities-<version>.jar`.
+All jars land in `build/libs/`.
+
+- 1.21.1: `gradlew build`
+- 1.21.3 and up: `gradlew -p versions assemble` (the 26.x jars need JDK 25; Gradle downloads it if it's missing)
+
+The 1.21.1 code is in `src/`. The newer versions share the code in `versions/common`; the calls that differ per version are in `versions/v3`, `v5`, `v8`, `v10`, `v11` and `v26`, and the rename lists for 1.21.11 and 26.x are in `versions/common11` and `versions/mc26_*`.
